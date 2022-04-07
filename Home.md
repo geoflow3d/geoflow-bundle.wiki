@@ -9,7 +9,7 @@ At the beginning of my work I did not know what the final algorithm would look l
 2. reconfigure the behaviour of one step and immediately see the effects on the rest of the pipeline, and
 3. replace the operations in one steps with an alternative implementation, or remove and add steps all-together.
 
-And thus Geoflow was born. I built it to be fast, interactive, and modular. It consists of a GUI application that allows one to quickly run and compose 'flowcharts' from 'nodes' (each node is steps in the process as described above) and connections between nodes (to direct how the data flows). A command line application also exists that can be used to run flowchart files (human readable JSON) on headless servers.
+And thus Geoflow was born. I built it to be fast, interactive, and modular. It consists of a GUI application that allows one to build and run 'flowcharts'. Flowcharts contains pipelines of 'nodes' (each node is a 'step' that performs a certain operation as described above) and connections between nodes (to direct how the data flows). A command line application also exists that can be used to run flowchart files (human readable JSON) on headless servers.
 
 ## Basic concepts
 
