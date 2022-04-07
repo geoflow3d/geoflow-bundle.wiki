@@ -44,9 +44,9 @@ Takes the same parameters as `geof` on the command line, but opens a GUI instead
 
 The [geoflow-bundle](https://github.com/geoflow3d/geoflow-bundle) repository bundles geoflow together with the actively developed plugins and some example flowcharts (eg. for building reconstruction). With each release of this repository some binary packages become available:
 
-### Docker image
-
 ### Windows installer
 
 ### Other options?
 Geoflow can be compiled for all major platforms (Linux, Mac, Windows). We prioritised the above packages, but we aim to provide readily usable binaries for other platforms too in the future.
+
+### Docker image lod13tool
