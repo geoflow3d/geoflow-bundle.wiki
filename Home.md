@@ -28,22 +28,32 @@ A node can only start processing when all its input terminals have data/are gree
 
 The example above shows a simple flowchart with three nodes. There are two Number nodes on the left and they are connected to an Adder node (which reads the numbers on the input terminals and outputs their sum). The two number nodes are special in the sense that they do not have input terminals. They are therefore called **root nodes**. In this example the Number nodes simply set a user-configurable number (a *parameter*) on the output terminal. In practice, root nodes often read data from disk and output that data.
 
-### Processing order
-You can see that the Adder node automatically turns green once we manually run the two Number nodes. This is the default behaviour: once the input terminals are green a node automatically starts processing.
+### Automatic node execution
+You can see that the Adder node automatically turns green once we manually run the two Number nodes. This is the default behaviour: once its input terminals are green a node automatically starts processing. Only root nodes do not run automatically. You have to either manually start them in the right-click menu, or you can run all the root nodes at once through the Flowchart menu on the upper side of the window.
 
+So, when the root nodes are ran all the dependent nodes (the *children* of the root node) automatically follow. Each node will simply start running when all its inputs are available.
 
-But, beware that a node can only start processing when all its input terminals are ready, ie. there is data available on each terminal.
-* nodes and connections.
-* processing order
-* node parameters and globals* 
-* saving and loading a flowchart
+Once an entire flowchart has completed running all its nodes are green. And if you now connect a new node to the available output terminals, it will immediately run as well, since it's inputs are already available. The parent nodes do not need to be ran again.
 
-### Flowchart rules
-Loops are forbidden
-Connect/disconnect events immediately affect status of child nodes
-If all inputs are set, a node will automatically run
-Only nodes without inputs need to be ran manually
-Re-running a node will also re-run all child nodes
+If you decide to manually re-run a node with eg. different parameters all the children of that node will be re-ran automatically as well.
+
+You can disable the automatic execution of a node by disabling the Autorun option in its context menu.
+
+### Storing and loading flowcharts
+Once you have set up a flowchart to your liking you can save it to disk as a JSON file using the Save button in the File menu. Conversely, you can load a flowchart from disk through the same menu.
+
+### Node parameters and globals
+As shown in the animation above each node has a context menu. In this menu you can run the node, change it's name or change the autorun setting on the node. You can also configures the node *parameters* in this menu. Parameters affect how a node does its processing. They could for example be integer of float thresholds in geometric algorithms or booleans that enable/disable a certain functionality in the node.
+
+When you save a flowchart the current parameters are saved as well and will be restored when you load that flowchart later.
+
+Globals are parameters that a user can create in the Globals menu on the top. After creating a global it can be linked to one or more node parameters. 
+
+![geoflow-globals](https://user-images.githubusercontent.com/1742643/162439344-2eaba3de-f061-4e48-ac85-6e17bf0b5cd1.gif)
+
+Typically you would create globals for the most important parameters in the flowchart, and for values that are reused by several different nodes. 
+
+A big benefit of global parameters is that these are automatically exposed in the command line version of geoflow. You can thus override globals directly from the command line when you run the flowchart in production (which is typically done with the command line version). You could use globals for example for the file paths of the input/output files of the flowchart.
 
 ## Using Geoflow
 
