@@ -1,5 +1,3 @@
-# Introduction to Geoflow
-
 Geoflow is a [spatial](https://en.wikipedia.org/wiki/Spatial_ETL) [ETL](https://en.wikipedia.org/wiki/Extract,_transform,_load) tool for processing 3D geo-information such as point clouds and 3D city models.
 
 I started developing Geoflow while was working on an algorithm for automatic 3D building reconstruction from point clouds (what currently underpins  [3DBAG.nl](https://3dbag.nl/en/viewer) )). This turned out to be a complex process consisting of many small steps that are executed sequentially. The first step is to read the input datasets (eg. point cloud) and the last step to write the 3D building model to a file. And, most importantly, in between there are many steps that take some data, process it and output new data. 
@@ -11,7 +9,7 @@ At the beginning of my work I did not know what the final algorithm would look l
 
 And thus Geoflow was born. I built it to be fast, interactive, and modular. It consists of a GUI application that allows one to build and run 'flowcharts'. Flowcharts contains pipelines of 'nodes' (each node is a 'step' that performs a certain operation as described above) and connections between nodes (to direct how the data flows). A command line application also exists that can be used to run flowchart files (human readable JSON) on headless servers.
 
-## Basic concepts
+# Basic concepts
 
 Geoflow is designed around the idea of the flowchart. You create a flowchart by building graphs of nodes and connections.
 
@@ -28,7 +26,7 @@ A node can only start processing when all its input terminals have data/are gree
 
 The example above shows a simple flowchart with three nodes. There are two Number nodes on the left and they are connected to an Adder node (which reads the numbers on the input terminals and outputs their sum). The two number nodes are special in the sense that they do not have input terminals. They are therefore called **root nodes**. In this example the Number nodes simply set a user-configurable number (a *parameter*) on the output terminal. In practice, root nodes often read data from disk and output that data.
 
-### Automatic node execution
+## Automatic node execution
 You can see that the Adder node automatically turns green once we manually run the two Number nodes. This is the default behaviour: once its input terminals are green a node automatically starts processing. Only root nodes do not run automatically. You have to either manually start them in the right-click menu, or you can run all the root nodes at once through the Flowchart menu on the upper side of the window.
 
 So, when the root nodes are ran all the dependent nodes (the *children* of the root node) automatically follow. Each node will simply start running when all its inputs are available.
@@ -39,10 +37,10 @@ If you decide to manually re-run a node with eg. different parameters all the ch
 
 You can disable the automatic execution of a node by disabling the Autorun option in its context menu.
 
-### Storing and loading flowcharts
+## Storing and loading flowcharts
 Once you have set up a flowchart to your liking you can save it to disk as a JSON file using the Save button in the File menu. Conversely, you can load a flowchart from disk through the same menu.
 
-### Node parameters and globals
+## Node parameters and globals
 As shown in the animation above each node has a context menu. In this menu you can run the node, change it's name or change the autorun setting on the node. You can also configures the node *parameters* in this menu. Parameters affect how a node does its processing. They could for example be integer of float thresholds in geometric algorithms or booleans that enable/disable a certain functionality in the node.
 
 When you save a flowchart the current parameters are saved as well and will be restored when you load that flowchart later.
@@ -55,18 +53,18 @@ Typically you would create globals for the most important parameters in the flow
 
 A big benefit of global parameters is that these are automatically exposed in the command line version of geoflow. You can thus override globals directly from the command line when you run the flowchart in production (which is typically done with the command line version). You could use globals for example for the file paths of the input/output files of the flowchart.
 
-### 3D viewer
+## 3D viewer
 
 
-## Running Geoflow
+# Running Geoflow
 
-### Command line interface (`geof`)
+## Command line interface (`geof`)
 `geof <flowchart file> [--config <TOML config file with globals>] [--GLOBAL1 <value> --GLOBAL2 <value> ...]`
 
 You can also simply print just information on the plugins that are loaded with:
 `geof info`
 
-### GUI (`geoflow`)
+## GUI (`geoflow`)
 Takes the same parameters as `geof` on the command line, but opens a GUI instead of simply running a flowchart.
 
 **_Warning: the GUI is currently experimental._**
@@ -76,16 +74,16 @@ Takes the same parameters as `geof` on the command line, but opens a GUI instead
 - Right click on a node to access its context menu
 - Translate in the 3D viewer by left-mouse dragging while holding `ctrl`, faster zooming by holding `ctrl` while scrolling.
 
-## The building reconstruction flowchart
+# The building reconstruction flowchart
 https://github.com/geoflow3d/gfc-lod13
 
-## Binary packages
+# Binary packages
 
 The [geoflow-bundle](https://github.com/geoflow3d/geoflow-bundle) repository bundles geoflow together with the actively developed plugins and some example flowcharts (eg. for building reconstruction). With each release of this repository some binary packages become available:
 
-### Windows installer
+## Windows installer
 
-### Other options?
+## Other options?
 Geoflow can be compiled for all major platforms (Linux, Mac, Windows). We prioritised the above packages, but we aim to provide readily usable binaries for other platforms too in the future.
 
-### Docker image lod13tool
+## Docker image lod13tool
