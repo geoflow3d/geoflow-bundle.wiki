@@ -1,6 +1,6 @@
 Geoflow is a [spatial](https://en.wikipedia.org/wiki/Spatial_ETL) [ETL](https://en.wikipedia.org/wiki/Extract,_transform,_load) tool for processing 3D geo-information such as point clouds and 3D city models.
 
-I started developing Geoflow while was working on an algorithm for automatic 3D building reconstruction from point clouds (what currently underpins  [3DBAG.nl](https://3dbag.nl/en/viewer) )). This turned out to be a complex process consisting of many small steps that are executed sequentially. The first step is to read the input datasets (eg. point cloud) and the last step to write the 3D building model to a file. And, most importantly, in between there are many steps that take some data, process it and output new data. 
+I started developing Geoflow while working on an algorithm for automatic 3D building reconstruction from point clouds (what currently underpins  [3DBAG.nl](https://3dbag.nl/en/viewer) )). This turned out to be a complex process consisting of many small steps that are executed sequentially. The first step is to read the input datasets (eg. point cloud) and the last step to write the 3D building model to a file. And, most importantly, in between there are many steps that take some data, process it and output new data. 
 At the beginning of my work I did not know what the final algorithm would look like. And as I was working on the reconstruction algorithm and trying different ideas I quickly realised that it was very important to me to be able to quickly
 
 1. (visually) inspect and validate the output of each step in the process, 
