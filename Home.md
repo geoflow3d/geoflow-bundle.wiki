@@ -55,7 +55,10 @@ Typically you would create globals for the most important parameters in the flow
 
 A big benefit of global parameters is that these are automatically exposed in the command line version of geoflow. You can thus override globals directly from the command line when you run the flowchart in production (which is typically done with the command line version). You could use globals for example for the file paths of the input/output files of the flowchart.
 
-## Using Geoflow
+### 3D viewer
+
+
+## Running Geoflow
 
 ### Command line interface (`geof`)
 `geof <flowchart file> [--config <TOML config file with globals>] [--GLOBAL1 <value> --GLOBAL2 <value> ...]`
@@ -73,7 +76,8 @@ Takes the same parameters as `geof` on the command line, but opens a GUI instead
 - Right click on a node to access its context menu
 - Translate in the 3D viewer by left-mouse dragging while holding `ctrl`, faster zooming by holding `ctrl` while scrolling.
 
-## Available plugins and flowcharts
+## The building reconstruction flowchart
+https://github.com/geoflow3d/gfc-lod13
 
 ## Binary packages
 
