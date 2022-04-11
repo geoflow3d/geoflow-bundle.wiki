@@ -1,2 +1,0 @@
-[1 Introduction to Geoflow](https://github.com/geoflow3d/geoflow-bundle/wiki/Introduction-to-Geoflow)
-[2 Tutorial LoD1.3 building reconstruction](https://github.com/geoflow3d/geoflow-bundle/wiki/Tutorial-LoD1.3-building-reconstruction)
